@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddcxof2q4y1lr"]
+
+[ext_resource type="Script" uid="uid://vud0ja0q0w3m" path="res://player.gd" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://duks8pj40lb3d" path="res://tree.gd" id="2_fj7yv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gv5m4"]
+
+[node name="World" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+script = ExtResource("1_f3sb7")
+
+[node name="AimRay" type="RayCast3D" parent="Camera3D"]
+target_position = Vector3(0, 0, -5)
+
+[node name="tree" type="StaticBody3D" parent="." groups=["tree"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.827676)
+script = ExtResource("2_fj7yv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000116840005, 0.00062550884, 4.7683716e-07)
+shape = SubResource("BoxShape3D_gv5m4")
